@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/all.css">
+    <title>Shop</title>
+</head>
+
+<body>
+    <!-- start header -->
+    <div id="overlay"> </div>
+    <div id="overlay2"> </div>
+
+    <div id="container" class="container">
+        <div class="header">
+            <h1>Bondok</h1>
+            <nav id="nav">
+                <div id="close"> <i class="fa-solid fa-xmark"></i></div>
+                <li><a href="../index.html">Home</a></li>
+                <li><a class="active" href="shop.html">Shop</a></li>
+                <li><a href="../blog/blog.html">Blog</a></li>
+                <li><a href="../About/About.html">About</a></li>
+                <li><a href="../contact/contact.html">Contact</a></li>
+                <li class="shoppingDesktopcolor" id="shoppingDesktop" onclick="showCart()"><i
+                        class="fa-solid fa-bag-shopping"></i></li>
+                <div id="Number_of_products"></div>
+            </nav>
+
+
+            <div id="listmobile">
+                <div id="Number_of_productsMobile">0</div>
+                <li style="color: #6dda57;" id="Shopping" onclick="showCart()"><i class="fa-solid fa-bag-shopping"></i>
+                </li>
+                <div id="bars"><i class="fa-solid fa-bars"></i></div>
+            </div>
+        </div>
+    </div>
+    <!-- End header -->
+    <!-- cart -->
+    <div class="hiddencart" id="Cart">
+        <table>
+            <thead>
+                <td>Remove</td>
+                <td>image</td>
+                <td>Size</td>
+                <td>price</td>
+                <td>Quantity</td>
+                <td>Subtotal</td>
+            </thead>
+
+
+            <tbody id="tbody">
+            </tbody>
+
+
+        </table>
+    </div>
+
+    <div class="hiddencart" id="parentFinalTotal">
+        <div id="FinalTotal">
+            <!-- <p>Total price: <span id="FinalTotalprice">0</span></p> -->
+             <img src="../img/logoApp/pay.png" alt="">
+            <button>Checkout <i class="fa-solid fa-money-bill fa-sm"></i></button>
+        </div>
+    </div>
+
+    <!-- start landing section -->
+    <section id="p1">
+
+        <h2>#Stay home</h2>
+        <p>save more with coupons up to 70% </p>
+
+    </section>
+
+
+    <section id="product1">
+        <h2>Featured Products</h2>
+        <h6>Summer Collection New Modern Design</h6>
+        <div class="container_pro">
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro1.jpg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro2.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro3.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro4.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro5.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro6.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro7.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro8.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro9.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/pro10.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v1.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v2.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v3.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v4.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v5.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v6.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v7.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v8.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v9.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+
+
+            <div class="pro">
+                <img onclick="product_details(this.src)" src="product img/v10.jpeg" alt="">
+
+
+
+                <div class="des">
+                    <span class="prand">Bondok</span>
+                    <h5>Cartoon Astronaut T-Shirts</h5>
+
+
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h4> Price: <span>70$</span></h4>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <div id="parent_details" class="parent_details">
+        <section id="prodetails">
+            <!-- close parent_details  -->
+            <div id="closeBroDetails">
+                <i class="fa-solid fa-xmark fa-xl"></i>
+            </div>
+
+            <div class="perant">
+
+                <div id="imgproductdetails">
+                    <img id="main_image" width="100%" src="product img/pro1.jpg" alt="">
+                </div>
+
+                <div id="group_image_small" class="group_image_small">
+
+                    <div id="img_small_col">
+                        <img id="fristImgIngroup" onclick="changephoto(this.src) " width="100%"
+                            src="product img/pro1.jpg" alt="">
+                    </div>
+                    <div id="img_small_col">
+                        <img onclick="changephoto(this.src)" width="100%" src="product img/pro2.jpeg" alt="">
+                    </div>
+                    <div id="img_small_col">
+                        <img onclick="changephoto(this.src)" width="100%" src="product img/v1.jpeg" alt="">
+                    </div>
+                    <div id="img_small_col">
+                        <img onclick="changephoto(this.src)" width="100%" src="product img/pro6.jpeg" alt="">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="single_pro_details">
+                <h3>Home / T-shirt</h3>
+                <h4>Men's Fashion T Shirt</h4>
+                <h2 id="price" style="color:#5ba75b;">70$</h2>
+                <select id="size">
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                    <option value="3XL">3XL</option>
+                    <option value="4XL">4XL</option>
+                </select>
+                <input id="Quantity" type="number" value="1">
+                <button id="btnAddtoCart">Add To Cart</button>
+                <h4>product Details</h4>
+                <span>
+                    A T-shirt made from pure cotton, featuring a soft texture and exceptional comfort when worn. It
+                    comes in
+                    a classic cut
+                    that suits most tastes, with a round neckline and short sleeves. The color is solid, making it easy
+                    to
+                    pair with various
+                    outfits, making it an essential piece in your everyday wardrobe. This T-shirt is perfect for daily
+                    use
+                    thanks to its
+                    cotton fabric that allows the skin to breathe and provides a refreshing feeling throughout the day
+                </span>
+
+            </div>
+        </section>
+
+    </div>
+
+
+    <section id="pagination">
+        <a href="">1</a>
+        <a href="">2</a>
+        <a href=""><i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+
+
+    <div id="message_erorrEmail" class="message_inpEmail">
+        <p>Invalid email address</p>
+        <i class="fa-regular fa-circle-xmark fa-fade fa-2xl" style="color: #c30404;"></i>
+        <button id="btn_ok">Ok</button>
+    </div>
+
+    <section id="benner4">
+        <div class="text">
+            <h4>Sign up For Newsletters</h4>
+            <p>Get E-mail updates our latest shop and <span>spacial offers</span></p>
+        </div>
+
+        <div class="inp-email">
+            <input id="inp_search" type="search" placeholder="Your Email address">
+            <button id="button_sign">Sign Up</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contact">
+
+            <h4>Bondok</h4>
+            <p><strong>Contact</strong></p>
+
+            <div class="list_prag">
+
+                <p><strong>Adrees:</strong> Gharbia Governorate Tanta Elastad Street </p>
+                <p><strong>Phone:</strong> 01098844926</p>
+                <p><strong>Hours:</strong> Saturday to Thursday :10.00am to 2.pm</p>
+            </div>
+
+            <p><strong>Follow US</strong></p>
+
+            <div class="SocialMedia">
+                <li><a href=""><i class="fa-brands fa-facebook fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-instagram fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-twitter fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-pinterest-p fa-xl"></i></a></li>
+
+            </div>
+
+        </div>
+
+        <!-- About -->
+        <div class="About">
+            <p><strong>About</strong></p>
+            <a href="#">About Us</a>
+            <a href="#">Delivery information</a>
+            <a href="#">Privasy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact us</a>
+        </div>
+        <!-- end About -->
+
+        <!-- My Account -->
+        <div class="myAccount">
+            <p><strong>My Account</strong></p>
+            <a href="#">Sign in</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- end my Account -->
+
+        <!-- install App -->
+        <div class="installApp">
+            <p><strong>Install App</strong></p>
+            <h6>from App Store Or Google Play</h6>
+
+            <div class="logoApp">
+                <img src="img/logoApp/app.jpg" alt="">
+                <img src="img/logoApp/play.jpg" alt="">
+            </div>
+
+            <h6>Secured Payment Gateways</h6>
+
+            <img src="img/logoApp/pay.png" alt="">
+
+        </div>
+
+    </footer>
+
+    <script src="js/shop.js"></script>
+    <script> src = "js/all.js"</script>
+    <script src="js/all.min.js"></script>
+
+</html>

@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+
+
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Julius+Sans+One&family=Kaushan+Script&family=Teko:wght@300..700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&family=Wix+Madefor+Display:wght@400..800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Kaushan+Script&family=Teko:wght@300..700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+html {
+  scroll-behavior: smooth;
+}
+        :root {
+            --main-color: #6dda57;
+            --second-color: #e4e6f4;
+            --text-color: #9597a5;
+
+        }
+
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        input[type="search"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+
+
+        input[type="search"]::-webkit-search-decoration,
+        input[type="search"]::-webkit-search-cancel-button,
+        input[type="search"]::-webkit-search-results-button,
+        input[type="search"]::-webkit-search-results-decoration {
+            display: none;
+        }
+
+
+
+        body {
+
+            font-family: "Julius Sans One", sans-serif;
+            font-style: small;
+            font-family: "Wix Madefor Display", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: weight;
+            font-style: normal;
+
+        }
+
+        #overlay {
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            top: 0;
+            z-index: 999;
+
+        }
+
+        .container {
+            width: 100%;
+            background-color: #e4e6f4;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: none;
+            padding: 13px 140px;
+            box-shadow: 0px -7px 12px;
+        }
+
+        .header h1 {
+            font-family: "Kaushan Script", cursive;
+            font-weight: 400;
+            font-style: normal;
+            cursor: default;
+            font-size: xx-large;
+        }
+
+        nav {
+            display: flex;
+            list-style: none;
+            display: flex;
+            list-style: none;
+            width: fit-content;
+            position: relative;
+            gap: 50px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-size: x-large;
+            transition: 500ms ease;
+            display: inline-block;
+            padding: 0px 0px 6px 0px;
+        }
+
+        nav a:hover {
+            color: var(--main-color);
+        }
+
+        nav a.active {
+            color: var(--main-color);
+        }
+
+        nav a.active::after {
+            content: '';
+            width: 6%;
+            height: 2px;
+            background-color: var(--main-color);
+            position: absolute;
+            bottom: 0px;
+            left: 455px;
+        }
+
+
+        nav #shoppingDesktop {
+            text-decoration: none;
+            font-size: x-large;
+            padding: 0px 0px 6px 0px;
+        }
+
+        .shoppingDesktopcolor {
+            color: var(--main-color);
+            cursor: pointer;
+        }
+
+        /* cart */
+
+        div#Cart {
+            background-color: white;
+            width: 60%;
+            padding: 10px;
+            position: fixed;
+            top: 71px;
+            right: 0;
+            z-index: 999;
+            box-shadow: 0px 3px 10px var(--second-color);
+            border: solid 2px var(--second-color);
+            border-radius: 10px;
+        }
+
+        .hiddencart {
+            display: none;
+            transition: 500ms ease;
+        }
+
+
+        table {
+            width: 100%;
+        }
+
+        table thead td {
+            font-weight: 600;
+            padding: 10px 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        #cart table thead {
+            border: solid 2px #e2e9e1;
+
+        }
+
+        table td:nth-child(2) {
+            width: 50px;
+        }
+
+        table td:nth-child(4),
+        table td:nth-child(5),
+        table td:nth-child(6) {
+            width: fit-content;
+        }
+
+        table td:nth-child(5) input {
+            width: 70px;
+            padding: 7px;
+            font-size: large;
+        }
+
+        td {
+            text-align: center;
+            padding: 6px 0 0 0;
+
+        }
+
+
+
+        /* list mobile */
+        #listmobile {
+            font-size: larger;
+            display: none;
+        }
+
+        li#Shopping {
+            list-style: none;
+        }
+
+        .active {
+            right: 0px;
+            transition: 200ms;
+        }
+
+        .hide {
+            right: -300px;
+            transition: 350ms;
+        }
+
+        #close {
+            font-size: medium;
+            display: none;
+        }
+
+
+
+        /* section  */
+
+        #p1 {
+            width: 100%;
+            height: 41vh;
+            background-image: url(background/background.png);
+            background-color: var(--second-color);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+
+        }
+
+        #p1 h2 {
+            font-size: 64px;
+        }
+
+        #p1 p {
+            font-size: 31px;
+        }
+
+
+
+
+        /* _______________________ */
+        /* Contact */
+
+
+        /* _________pragraph__________ */
+
+        .fbox-shopping p {
+            padding: 14px 0px;
+            color: #6c7d79;
+            background-color: #fcdfe5;
+            border-radius: 12px;
+        }
+
+        .fbox-online_order p {
+            padding: 9px;
+            color: #508569;
+            background-color: #cbecbc;
+            border-radius: 12px;
+            padding: 14px 0px;
+        }
+
+        .fbox-save_money img {
+            width: 221px;
+            height: 146px;
+        }
+
+        .fbox-save_money p {
+            padding: 9px;
+            color: #648c91;
+            background-color: #d1e6ee;
+            border-radius: 12px;
+            padding: 14px 0px;
+        }
+
+        .fbox-Promotions p {
+            padding: 9px;
+            color: #538297;
+            background-color: #cfd6f8;
+            border-radius: 12px;
+            padding: 14px 0px;
+        }
+
+        .fbox-Happy_sell p {
+            padding: 9px;
+            color: #70828c;
+            background-color: #f9d8f1;
+            border-radius: 12px;
+            padding: 14px 0px;
+        }
+
+        .fbox-support p {
+            padding: 9px;
+            color: #4d7661;
+            background-color: #f8efe6;
+            border-radius: 12px;
+            padding: 14px 0px;
+        }
+
+        /* _________End pragraph__________ */
+
+
+        /* benner 4 */
+        #overlay2 {
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            top: 0;
+            z-index: 8888;
+        }
+
+        .message_inpEmail {
+            width: 33%;
+            background-color: white;
+            height: fit-content;
+            position: fixed;
+            top: -300px;
+            /* box-shadow: 0px 24px 42px #454545a3; */
+            color: black;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            align-items: center;
+            gap: 16px;
+            transition: 200ms;
+            z-index: 9999;
+            translate: 100%;
+        }
+
+        .activemessage_inpEmail {
+            top: 0;
+        }
+
+
+
+        .message_inpEmail p {
+            font-size: x-large;
+        }
+
+        .message_inpEmail button {
+            padding: 10px 0 10px 0px;
+            width: 89px;
+            background-color: var(--main-color);
+            border: none;
+            color: white;
+            outline: none;
+            font-size: large;
+            cursor: pointer;
+
+        }
+
+        #benner4 {
+            margin: 113px 0px 19px 0px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            background-color: #05162e;
+            padding: 80px;
+            color: white;
+
+        }
+
+        .text {
+            line-height: 63px;
+        }
+
+        .text h4 {
+            font-size: 45px;
+        }
+
+        .text p {
+            letter-spacing: 2px;
+            font-size: large;
+        }
+
+        .text span {
+            color: #f9c208;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .inp-email {
+            display: flex;
+        }
+
+        .inp-email input {
+            padding: 19px;
+            width: 539px;
+            border: none;
+            outline: none;
+            border-radius: 6px;
+            font-size: larger;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+
+        }
+
+        .inp-email button {
+            padding: 18px 35px;
+            outline: none;
+            font-size: large;
+            cursor: pointer;
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+
+
+        /* footer home page */
+        footer {
+            padding: 0px 80px;
+            margin: 113px 0px 19px 0px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        footer h4 {
+            font-family: "Kaushan Script", cursive;
+            font-size: x-large;
+        }
+
+        footer a {
+            display: flex;
+            flex-direction: column;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        footer p {
+            font-size: 19px;
+        }
+
+        footer div {
+            line-height: 36px;
+        }
+
+        .contact {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+
+        }
+
+        .contact p {
+
+            color: var(--text-color);
+        }
+
+        .SocialMedia {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            width: 150px;
+
+        }
+
+
+        .SocialMedia a :hover {
+            color: #6dda57;
+            transition: 600ms;
+
+        }
+
+        /* About */
+
+
+        .About a:hover {
+            border-bottom: solid 1px #6dda57;
+            color: #6dda57;
+        }
+
+
+        /* My Account */
+
+        .myAccount a:hover {
+            border-bottom: solid 1px #6dda57;
+            color: #6dda57;
+
+        }
+
+        /* install App */
+
+        .installApp h6 {
+            color: var(--text-color);
+            font-size: medium;
+        }
+
+        .installApp img {
+            cursor: pointer;
+        }
+
+        .logoApp {
+            padding: 15px 0;
+        }
+
+        .logoApp img {
+            border: solid #6dda57 1px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Contact */
+        section#Contact {
+            margin-top: 69px;
+            display: flex;
+            padding: 0 80px;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contactAndAdrees {
+            display: flex;
+            flex-direction: column;
+            gap: 21px;
+            width: 45%;
+            padding: 12px;
+        }
+
+        .map {
+            width: 100%;
+            padding: 12px;
+        }
+
+        .contactAndAdrees h3 {
+            margin-bottom: 20px;
+        }
+
+
+        /* inputs */
+        #details-form {
+            padding: 0 80px;
+            margin-top: 69px;
+            margin-left: 25px;
+            margin-right: 25px;
+            border: solid #f2f2f2 2px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        #details-form form {
+
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 70%;
+        }
+
+        form input,
+        form textarea {
+            padding: 10px;
+            width: 100%;
+            border: solid #f2f2f2 1px;
+            outline: none;
+            /* border-radius: 6px; */
+            font-size: large;
+        }
+
+        form textarea {
+            border: solid #f2f2f2 2px;
+            padding: 10px;
+            font-size: large;
+
+        }
+
+        #details-form #Sumbit {
+            padding: 18px 35px;
+            outline: none;
+            font-size: large;
+            cursor: pointer;
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            width: fit-content;
+        }
+
+        .disabled {
+            pointer-events: none;
+
+        }
+
+
+
+
+        .people {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 43px;
+        }
+
+        .people .parent {
+            display: flex;
+            justify-content: space-between;
+
+        }
+
+        .parent p {
+            color: var(--text-color);
+            line-height: 25px;
+        }
+
+        .parent img {
+            width: 25%;
+            height: 20%;
+        }
+
+        #Notice {
+            width: fit-content;
+            display: none;
+            color: #ad1e1e;
+        }
+
+        #done {
+            color: #33aa4d;
+            display: none;
+        }
+
+        /* media queries Smart phone */
+        @media (max-width:600px) {
+            * {
+                box-sizing: border-box;
+                margin: 0px;
+                padding: 0px;
+            }
+
+            .header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: none;
+                padding: 13px 15px;
+                box-shadow: 0px -7px 12px;
+            }
+
+            .header h1 {
+                font-family: "Kaushan Script", cursive;
+                font-weight: 400;
+                font-style: normal;
+                cursor: default;
+                font-size: larger;
+            }
+
+            nav {
+                display: flex;
+                list-style: none;
+                flex-direction: column;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                right: -300px;
+                z-index: 1000;
+                width: 192px;
+                background: var(--second-color);
+                gap: 19px;
+                padding: 16px;
+                box-shadow: 11px 9px 12px 5px;
+
+            }
+
+            #shoppingDesktop {
+                display: none;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: black;
+                font-size: 19px;
+                transition: 500ms ease;
+                display: inline-block;
+                padding: 0px 199px 13px 0px;
+                border-bottom: solid 1px var(--text-color);
+            }
+
+
+
+            #listmobile {
+                font-size: larger;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 6px;
+            }
+
+            li#Shopping {
+                list-style: none;
+            }
+
+            div#listmobile a {
+                color: black;
+            }
+
+            #close {
+                font-size: medium;
+                display: block;
+                width: fit-content;
+            }
+
+            /* ------------------------------------------------------------- */
+
+            #p1 {
+                align-items: center;
+            }
+
+            #p1 {
+                padding: 0;
+            }
+
+            #p1 {
+                height: 28vh;
+            }
+
+
+            /* -------------------------------------------------------------- */
+            #product1 {
+                padding: 0 13px;
+            }
+
+
+            /* ----------------------------------------------------------- */
+
+            /* Contact */
+
+
+
+
+
+            .message_inpEmail {
+                width: 100%;
+                translate: 0;
+            }
+
+            .activemessage_inpEmail {
+                top: 240px;
+            }
+
+
+            #benner4 {
+                margin: 84px 0px 19px 0px;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                align-items: center;
+                background-color: #05162e;
+                padding: 38px 18px 38px 18px;
+                color: white;
+                gap: 24px;
+            }
+
+            .text {
+                line-height: 31px;
+            }
+
+
+            .text span {
+                color: #f9c208;
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+            .inp-email input {
+                padding: 20px 17px;
+                width: 224px;
+                border: none;
+                outline: none;
+                border-radius: 6px;
+                font-size: medium;
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            .inp-email button {
+                padding: 6px 19px;
+                outline: none;
+                font-size: small;
+                cursor: pointer;
+                background-color: var(--main-color);
+                color: white;
+                border: none;
+                border-radius: 9px;
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+                width: 91px;
+            }
+
+            /* ------------------------------------------------------------------- */
+            /* contact */
+            section#Contact {
+                padding: 0;
+                flex-direction: column;
+            }
+
+            .contactAndAdrees {
+                width: 100%;
+            }
+
+
+            #details-form {
+                padding: 0;
+                flex-direction: column;
+                margin-left: 0px;
+                margin-right: 0px;
+                align-items: flex-start;
+            }
+
+            #details-form form {
+                padding: 15px;
+                display: flex;
+                width: 100%;
+            }
+
+            #details-form #Sumbit {
+                padding: 14px 35px;
+                font-size: medium;
+            }
+
+            .parent img {
+                width: 20%;
+                height: 27%;
+            }
+
+            form input,
+            form textarea {
+                font-size: medium;
+            }
+
+            footer div {
+                line-height: 36px;
+                padding: 0 8px;
+            }
+
+            footer {
+                margin: 113px 0px 19px 0px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 22px;
+                padding: 11px;
+            }
+
+
+
+        }
+
+
+
+
+
+
+        /* media queries Tablet */
+        @media (min-width:601px) and (max-width:1023px) {
+
+            * {
+                box-sizing: border-box;
+                margin: 0px;
+                padding: 0px;
+            }
+
+            .header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: none;
+                padding: 13px 15px;
+                box-shadow: 0px -7px 12px;
+            }
+
+            nav {
+                display: flex;
+                list-style: none;
+                flex-direction: column;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                right: -300px;
+                z-index: 1000;
+                width: 272px;
+                background: var(--second-color);
+                gap: 29px;
+                padding: 16px;
+                box-shadow: 11px 9px 12px 5px;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: black;
+                font-size: x-large;
+                transition: 500ms ease;
+                display: inline-block;
+                padding: 0px 199px 13px 0px;
+                border-bottom: solid 1px var(--text-color);
+            }
+
+
+
+
+
+            #shoppingDesktop {
+                display: none;
+            }
+
+            #listmobile {
+                font-size: larger;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 4px;
+            }
+
+            li#Shopping {
+                list-style: none;
+            }
+
+            div#listmobile a {
+                color: black;
+            }
+
+            #close {
+                font-size: medium;
+                display: block;
+                width: fit-content;
+            }
+
+            /* ------------------------------- */
+            #p1 {
+
+                height: 41vh;
+            }
+
+            #p1 button {
+                margin: 15px 0px 0px 38px;
+                padding: 12px 26px;
+                outline: none;
+                font-size: 13px;
+                transition: 250ms ease;
+                cursor: pointer;
+                box-shadow: 0 0 2px var(--main-color);
+                background-color: var(--main-color);
+                color: white;
+                border: none;
+            }
+
+            /* Contact */
+            section#Contact {
+                padding: 0;
+                gap: 0;
+            }
+
+            .contactAndAdrees {
+                width: 50%;
+            }
+
+            .map {
+                width: 50%;
+            }
+
+            #details-form {
+                padding: 0;
+                margin-top: 69px;
+                margin-left: 0px;
+                margin-right: 0px;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+
+            form input,
+            form textarea {
+                font-size: medium;
+            }
+
+            .parent p {
+                color: var(--text-color);
+                line-height: 25px;
+                font-size: medium;
+            }
+
+            .parent img {
+                width: 21%;
+            }
+
+            .people .parent {
+                justify-content: center;
+            }
+
+            .parent div {
+                padding: 10px;
+            }
+
+
+            /* ---------------------------------------------------------- */
+            #feature {
+                padding: 0 0px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                transition: 500ms;
+            }
+
+            #feature div {
+                transition: 500ms;
+                border-radius: 4%;
+                padding: 18px;
+                text-align: center;
+                font-weight: 700;
+                border: solid 1px var(--second-color);
+                margin: 24px 0px;
+                box-shadow: 0px 3px 10px var(--second-color);
+            }
+
+            /* -------------------------------------------------------------- */
+
+
+
+
+            /* ------------------------------------------- */
+
+
+            #benner4 {
+                margin: 84px 0px 19px 0px;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                align-items: center;
+                background-color: #05162e;
+                padding: 37px;
+                color: white;
+                height: 34vh;
+            }
+
+            .text {
+                line-height: 47px;
+            }
+
+            .text span {
+                color: #f9c208;
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+            .inp-email input {
+                padding: 20px 17px;
+                width: 298px;
+                border: none;
+                outline: none;
+                border-radius: 6px;
+                font-size: medium;
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+            .inp-email button {
+                padding: 6px 19px;
+                outline: none;
+                font-size: small;
+                cursor: pointer;
+                background-color: var(--main-color);
+                color: white;
+                border: none;
+                border-radius: 9px;
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+            }
+
+            /* ------------------------------------------------------------------- */
+            footer div {
+                line-height: 36px;
+                padding: 0 15px;
+            }
+
+
+            footer {
+                margin: 113px 0px 19px 0px;
+                display: flex;
+                gap: 22px;
+                padding: 0;
+                flex-wrap: wrap;
+            }
+
+            /* blog */
+            #blog {
+                padding: 150px 12px 0 12px;
+                gap: 67px;
+            }
+
+            .blog_img img {
+                height: 40vh;
+            }
+
+            .blog-description p {
+                font-size: large;
+            }
+
+        }
+
+
+
+
+        /* Desktop */
+        @media (min-width:1024px) and (max-width:1439px) {
+            .header {
+                padding: 13px 27px;
+
+            }
+
+            .header h1 {
+                font-size: x-large;
+            }
+
+            #p1 {
+                height: 41vh;
+            }
+
+            div#container-sm button {
+                padding: 12px 36px;
+                font-size: small;
+
+            }
+
+
+            #product1 {
+                padding: 0 51px;
+            }
+
+            .pro {
+                width: 262px;
+            }
+
+            div#container-sm {
+                display: flex;
+                padding: 135px 0px 0px 0px;
+                gap: 32px;
+                color: white;
+                flex-wrap: nowrap;
+            }
+
+
+
+            footer {
+                padding: 0px 15px;
+            }
+
+            /* Contact */
+
+        }
+
+
+
+        @media (min-width:1440px) and (max-width:1919px) {
+            #feature {
+                padding: 0 11px;
+
+            }
+
+            #feature div {
+                padding: 11px;
+            }
+
+            .pro {
+                width: 292px;
+            }
+
+            div#container-sm {
+
+                flex-wrap: nowrap;
+
+            }
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* Responsive size font on All device  */
+
+        /* S to M */
+        @media (min-width: 320px) and (max-width: 374px) {
+            #p1 h2 {
+                font-size: x-large;
+            }
+
+
+            #p1 h1 {
+                font-size: 26px;
+            }
+
+            #p1 p {
+                font-size: small;
+            }
+
+            #p1 button {
+                font-size: 9px;
+            }
+
+            #feature p {
+                font-size: small;
+            }
+
+            #product1 h2 {
+                font-size: 32px;
+            }
+
+            #product1 h6 {
+                font-size: 14px;
+            }
+
+            .pro h5 {
+                font-size: small;
+            }
+
+            .des h4 {
+                font-size: medium;
+            }
+
+            #benner h4 {
+                font-size: 19px;
+            }
+
+            #benner h2 {
+                font-size: 15px;
+            }
+
+            #benner button {
+                font-size: smaller;
+            }
+
+            div#container-sm p {
+                font-size: 12px;
+            }
+
+            div#container-sm h4 {
+                font-size: x-large;
+            }
+
+            #benner3 div h2 {
+                font-size: xx-large;
+            }
+
+            #benner3 h3 {
+                font-size: xx-large;
+            }
+
+            .text h4 {
+                font-size: medium;
+            }
+
+            .text p {
+                font-size: 12px;
+            }
+
+            .inp-email input {
+                padding: 15px 17px;
+                width: 197px;
+            }
+
+            footer p {
+                font-size: initial;
+            }
+
+            footer h4 {
+                font-size: initial;
+            }
+
+            .installApp h6 {
+                font-size: smaller;
+            }
+
+        }
+
+
+        /* M to L */
+        @media (min-width: 374px) and (max-width: 767px) {
+            #p1 h2 {
+                font-size: 20px;
+            }
+
+            #p1 h3 {
+                font-size: larger;
+            }
+
+
+
+            #p1 p {
+                font-size: 15px;
+            }
+
+            #p1 h1 {
+                font-size: 33px;
+            }
+
+
+            #p1 button {
+                font-size: small;
+            }
+
+            #p1 button {
+                font-size: 9px;
+            }
+
+            #feature p {
+                font-size: small;
+            }
+
+            #product1 h2 {
+                font-size: 32px;
+            }
+
+            #product1 h6 {
+                font-size: 14px;
+            }
+
+            .pro h5 {
+                font-size: small;
+            }
+
+            .des h4 {
+                font-size: medium;
+            }
+
+            #benner h4 {
+                font-size: 27px;
+            }
+
+            #benner h2 {
+
+                font-size: larger;
+            }
+
+            #benner button {
+                font-size: smaller;
+            }
+
+            div#container-sm p {
+                font-size: 13px;
+            }
+
+            div#container-sm h4 {
+                font-size: x-large;
+            }
+
+            #benner3 div h2 {
+                font-size: xx-large;
+            }
+
+            #benner3 h3 {
+                font-size: xx-large;
+            }
+
+            .text h4 {
+                font-size: medium;
+            }
+
+            .text p {
+                font-size: 14px;
+            }
+
+            .inp-email input {
+                padding: 15px 17px;
+                width: 224px;
+            }
+
+            footer p {
+                font-size: initial;
+            }
+
+            footer h4 {
+                font-size: larger;
+            }
+
+            .installApp h6 {
+                font-size: smaller;
+            }
+        }
+
+
+
+        /*  taplet to desktop */
+        @media (min-width:768px) and (max-width: 1023px) {
+            .header h1 {
+                font-size: larger;
+            }
+
+            #p1 h3 {
+                font-size: x-large;
+            }
+
+            #p1 h2 {
+                font-size: 41px;
+            }
+
+            #p1 h1 {
+                font-size: 54px;
+            }
+
+            #p1 p {
+                font-size: 21px;
+            }
+
+            #p1 button {
+                font-size: medium;
+            }
+
+            #product1 h2 {
+                font-size: 42px;
+            }
+
+            #product1 h6 {
+                font-size: 20px;
+            }
+
+            #benner h2 {
+                font-size: 35px;
+            }
+
+            #benner button {
+                font-size: medium;
+            }
+
+            div#container-sm span {
+                font-size: x-large;
+            }
+
+            #benner3 div h2 {
+                font-size: x-large;
+            }
+
+            #benner3 h3 {
+                font-size: x-large;
+            }
+
+            .text h4 {
+                font-size: 32px;
+            }
+
+
+        }
+
+        /* L Desktop */
+
+        @media (min-width:1024px) and (max-width: 1439px) {
+
+            #p1 h2 {
+                font-size: 50px;
+            }
+
+            #p1 h1 {
+                font-size: 63px;
+            }
+
+            #p1 p {
+                font-size: 25px;
+            }
+
+            #benner h2 {
+                font-size: 47px;
+            }
+
+            div#container-sm p {
+                font-size: medium;
+            }
+
+            div#container-sm h4 {
+                font-size: x-large;
+            }
+
+            div#container-sm span {
+                font-size: larger;
+            }
+
+            #benner3 div h2 {
+                font-size: x-large;
+
+            }
+
+            #benner3 h3 {
+                font-size: xx-large;
+
+            }
+
+
+        }
+
+        @media (min-width:1440px) and (max-width: 1919px) {
+            div#container-sm h4 {
+                font-size: xx-large;
+            }
+
+            #benner3 div h2 {
+                font-size: xx-large;
+            }
+
+            #benner3 h3 {
+                font-size: xxx-large;
+
+            }
+        }
+    </style>
+
+<body>
+    <div id="overlay"> </div>
+    <div id="overlay2"> </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Bondok</h1>
+            <nav id="nav">
+                <div id="close"> <i class="fa-solid fa-xmark"></i></div>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../shop/shop.html">Shop</a></li>
+                <li><a href="../blog/blog.html">Blog</a></li>
+                <li><a href="../About/About.html">About</a></li>
+                <li><a class="active" href="">Contact</a></li>
+            </nav>
+
+
+            <div id="listmobile">
+                <div id="bars"><i class="fa-solid fa-bars"></i></div>
+            </div>
+        </div>
+    </div>
+    <!-- End header -->
+
+
+    <!-- start landing section -->
+    <section id="p1">
+
+        <h2>#let's_talk</h2>
+        <p>LEAVE A MESSAGE,We love to hear from You</p>
+
+    </section>
+
+    <section id="Contact">
+        <div class="contactAndAdrees">
+            <p>GET IN TOUCH</p>
+            <h2>Visit one of our agency locations or contact us today</h2>
+            <h3>Head Office</h3>
+            <h5><i class="fa-regular fa-map"></i> Gharbia Governorate Tanta Elastad Street </h5>
+            <h5><i class="fa-regular fa-message"></i> mmzrw080@gmail.com</h5>
+            <h5><i class="fa-solid fa-phone"></i> 01098844926</h5>
+            <h5><i class="fa-regular fa-clock"></i> Saturday to Thursday :10.00am to 2.pm</h5>
+        </div>
+
+
+        <!-- Map -->
+        <div class="map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5762.838246949398!2d30.99816316926902!3d30.81373421299399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f7c98415be8a39%3A0xed080f8f6298de47!2z2LTYp9ix2Lkg2KfZhNin2LPYqtin2K_YjCDYt9mG2LfYpyAo2YLYs9mFIDIp2Iwg2YXYrdin2YHYuNipINin2YTYutix2KjZitip!5e0!3m2!1sar!2seg!4v1729779124425!5m2!1sar!2seg"
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+
+
+    <section id="details-form">
+        <form action="" id="register">
+            <p>LEAVE A MESSAGE</p>
+            <h2>We love to hear from you</h2>
+            <div id="Notice">
+                <span>Please fill in the fields correctly </span>
+            </div>
+            <div id="done">
+                <span>Your message sent successfully <i class="fa-solid fa-check fa-lg"
+                        style="color: #33aa4d;"></i></span>
+            </div>
+
+            <input id="inpUserName" placeholder="User name" type="text">
+
+            <input id="inpEmail" placeholder="E-mail" type="text">
+
+            <input placeholder="Subject" type="text">
+            <textarea id="textarea" placeholder="your Message" cols="30" rows="10"></textarea>
+            <button id="Sumbit">Sand</button>
+
+
+        </form>
+        <!-- people -->
+        <div class="people">
+            <div class="parent">
+                <img src="img/1.png" alt="" srcset="">
+                <div>
+                    <h5>Mr.Mohamed</h5>
+                    <p>senior Markting Managar</p>
+                    <p>phone: 000 123 000 77 88</p>
+                    <p>Email:Contact@exmple.com</p>
+                </div>
+            </div>
+            <div class="parent">
+                <img src="img/2.png" alt="" srcset="">
+                <div>
+                    <h5>Mr.Ahmed </h5>
+                    <p>senior Markting Managar</p>
+                    <p>phone: 000 123 000 77 88</p>
+                    <p>Email:Contact@exmple.com</p>
+                </div>
+            </div>
+            <div class="parent">
+                <img src="img/3.png" alt="" srcset="">
+                <div>
+                    <h5>Merna</h5>
+                    <p>senior Markting Managar</p>
+                    <p>phone: 000 123 000 77 88</p>
+                    <p>Email:Contact@exmple.com</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+    <div id="message_erorrEmail" class="message_inpEmail">
+        <p>Invalid email address</p>
+        <i class="fa-regular fa-circle-xmark fa-fade fa-2xl" style="color: #c30404;"></i>
+        <button id="btn_ok">Ok</button>
+    </div>
+
+    <section id="benner4">
+        <div class="text">
+            <h4>Sign up For Newsletters</h4>
+            <p>Get E-mail updates our latest shop and <span>spacial offers</span></p>
+        </div>
+
+        <div class="inp-email">
+            <input id="inp_search" type="search" placeholder="Your Email address">
+            <button id="button_sign">Sign Up</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contact">
+
+            <h4>Bondok</h4>
+            <p><strong>Contact</strong></p>
+
+            <div class="list_prag">
+
+                <p><strong>Adrees:</strong> Gharbia Governorate Tanta Elastad Street</p>
+                <p><strong>Phone:</strong> 01098844926</p>
+                <p><strong>Hours:</strong> Saturday to Thursday :10.00am to 2.pm</p>
+            </div>
+
+            <p><strong>Follow US</strong></p>
+
+            <div class="SocialMedia">
+                <li><a href=""><i class="fa-brands fa-facebook fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-instagram fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-twitter fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-pinterest-p fa-xl"></i></a></li>
+
+            </div>
+
+        </div>
+
+        <!-- About -->
+        <div class="About">
+            <p><strong>About</strong></p>
+            <a href="#">About Us</a>
+            <a href="#">Delivery information</a>
+            <a href="#">Privasy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact us</a>
+        </div>
+        <!-- end About -->
+
+        <!-- My Account -->
+        <div class="myAccount">
+            <p><strong>My Account</strong></p>
+            <a href="#">Sign in</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- end my Account -->
+
+        <!-- install App -->
+        <div class="installApp">
+            <p><strong>Install App</strong></p>
+            <h6>from App Store Or Google Play</h6>
+
+            <div class="logoApp">
+                <img src="logoApp/app.jpg" alt="">
+                <img src="logoApp/play.jpg" alt="">
+            </div>
+
+            <h6>Secured Payment Gateways</h6>
+
+            <img src="logoApp/pay.png" alt="">
+
+        </div>
+
+    </footer>
+
+
+    <script src="contact.js" type="text/javascript"></script>
+    <script src="../js/all.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init({
+                publicKey: "iq6C-KzLBkCxAU3kD",
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>

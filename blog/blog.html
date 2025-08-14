@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/all.css">
+    <title>blog</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Julius+Sans+One&family=Kaushan+Script&family=Teko:wght@300..700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&family=Wix+Madefor+Display:wght@400..800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Kaushan+Script&family=Teko:wght@300..700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+    :root {
+        --main-color: #6dda57;
+        --second-color: #e4e6f4;
+        --text-color: #9597a5;
+
+    }
+
+
+
+
+    * {
+        box-sizing: border-box;
+        margin: 0px;
+        padding: 0px;
+    }
+
+    input[type="search"] {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+
+
+
+    input[type="search"]::-webkit-search-decoration,
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-results-button,
+    input[type="search"]::-webkit-search-results-decoration {
+        display: none;
+    }
+
+
+
+    body {
+
+        font-family: "Julius Sans One", sans-serif;
+        font-style: small;
+        font-family: "Wix Madefor Display", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+
+    }
+
+    #overlay {
+        width: 100%;
+        height: 100vh;
+        position: fixed;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        top: 0;
+        z-index: 999;
+
+    }
+
+    .container {
+        width: 100%;
+        background-color: #e4e6f4;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: none;
+        padding: 13px 140px;
+        box-shadow: 0px -7px 12px;
+    }
+
+    .header h1 {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+        cursor: default;
+        font-size: xx-large;
+    }
+
+    nav {
+        display: flex;
+        list-style: none;
+        display: flex;
+        list-style: none;
+        width: fit-content;
+        position: relative;
+        gap: 50px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: black;
+        font-size: x-large;
+        transition: 500ms ease;
+        display: inline-block;
+        padding: 0px 0px 6px 0px;
+    }
+
+    nav a:hover {
+        color: var(--main-color);
+    }
+
+    nav a.active {
+        color: var(--main-color);
+    }
+
+    nav a.active::after {
+        content: '';
+        width: 6%;
+        height: 2px;
+        background-color: var(--main-color);
+        position: absolute;
+        bottom: 0px;
+        left: 232px;
+    }
+
+    nav #shoppingDesktop {
+        text-decoration: none;
+        font-size: x-large;
+        padding: 0px 0px 6px 0px;
+    }
+
+    .shoppingDesktopcolor {
+        color: var(--main-color);
+        cursor: pointer;
+    }
+
+    /* cart */
+
+    div#Cart {
+        background-color: white;
+        width: 60%;
+        padding: 10px;
+        position: fixed;
+        top: 71px;
+        right: 0;
+        z-index: 999;
+        box-shadow: 0px 3px 10px var(--second-color);
+        border: solid 2px var(--second-color);
+        border-radius: 10px;
+    }
+
+    .hiddencart {
+        display: none;
+        transition: 500ms ease;
+    }
+
+
+    table {
+        width: 100%;
+    }
+
+    table thead td {
+        font-weight: 600;
+        padding: 10px 0 10px 0;
+        text-transform: uppercase;
+    }
+
+    #cart table thead {
+        border: solid 2px #e2e9e1;
+
+    }
+
+    table td:nth-child(2) {
+        width: 50px;
+    }
+
+    table td:nth-child(4),
+    table td:nth-child(5),
+    table td:nth-child(6) {
+        width: fit-content;
+    }
+
+    table td:nth-child(5) input {
+        width: 70px;
+        padding: 7px;
+        font-size: large;
+    }
+
+    td {
+        text-align: center;
+        padding: 6px 0 0 0;
+
+    }
+
+
+    /* list mobile */
+    #listmobile {
+        font-size: larger;
+        display: none;
+    }
+
+    li#Shopping {
+        list-style: none;
+    }
+
+    .active {
+        right: 0px;
+        transition: 200ms;
+    }
+
+    .hide {
+        right: -300px;
+        transition: 350ms;
+    }
+
+    #close {
+        font-size: medium;
+        display: none;
+    }
+
+
+
+    /* section  */
+
+    #p1 {
+        width: 100%;
+        height: 41vh;
+        background-image: url(background/background_blog.jpg);
+        background-color: var(--second-color);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+
+    }
+
+    #p1 h2 {
+        font-size: 64px;
+    }
+
+    #p1 p {
+        font-size: 31px;
+    }
+
+
+
+
+    /* _______________________ */
+
+
+    /* benner 4 */
+    #overlay2 {
+        width: 100%;
+        height: 100vh;
+        position: fixed;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        top: 0;
+        z-index: 8888;
+    }
+
+    .message_inpEmail {
+        width: 33%;
+        background-color: white;
+        height: fit-content;
+        position: fixed;
+        top: -300px;
+        /* box-shadow: 0px 24px 42px #454545a3; */
+        color: black;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        align-items: center;
+        gap: 16px;
+        transition: 200ms;
+        z-index: 9999;
+        translate: 100%;
+    }
+
+    .activemessage_inpEmail {
+        top: 0;
+    }
+
+
+
+    .message_inpEmail p {
+        font-size: x-large;
+    }
+
+    .message_inpEmail button {
+        padding: 10px 0 10px 0px;
+        width: 89px;
+        background-color: var(--main-color);
+        border: none;
+        color: white;
+        outline: none;
+        font-size: large;
+        cursor: pointer;
+
+    }
+
+    #benner4 {
+        margin: 113px 0px 19px 0px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+        background-color: #05162e;
+        padding: 80px;
+        color: white;
+
+    }
+
+    .text {
+        line-height: 63px;
+    }
+
+    .text h4 {
+        font-size: 45px;
+    }
+
+    .text p {
+        letter-spacing: 2px;
+        font-size: large;
+    }
+
+    .text span {
+        color: #f9c208;
+        cursor: pointer;
+        font-weight: 700;
+    }
+
+    .inp-email {
+        display: flex;
+    }
+
+    .inp-email input {
+        padding: 19px;
+        width: 539px;
+        border: none;
+        outline: none;
+        border-radius: 6px;
+        font-size: larger;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+
+    }
+
+    .inp-email button {
+        padding: 18px 35px;
+        outline: none;
+        font-size: large;
+        cursor: pointer;
+        background-color: var(--main-color);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+
+
+    /* footer home page */
+    footer {
+        padding: 0px 80px;
+        margin: 113px 0px 19px 0px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    footer h4 {
+        font-family: "Kaushan Script", cursive;
+        font-size: x-large;
+    }
+
+    footer a {
+        display: flex;
+        flex-direction: column;
+        color: var(--text-color);
+        text-decoration: none;
+    }
+
+    footer p {
+        font-size: 19px;
+    }
+
+    footer div {
+        line-height: 36px;
+    }
+
+    .contact {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+
+    }
+
+    .contact p {
+
+        color: var(--text-color);
+    }
+
+    .SocialMedia {
+        display: flex;
+        list-style: none;
+        justify-content: space-between;
+        width: 150px;
+
+    }
+
+
+    .SocialMedia a :hover {
+        color: #6dda57;
+        transition: 600ms;
+
+    }
+
+    /* About */
+
+
+    .About a:hover {
+        border-bottom: solid 1px #6dda57;
+        color: #6dda57;
+    }
+
+
+    /* My Account */
+
+    .myAccount a:hover {
+        border-bottom: solid 1px #6dda57;
+        color: #6dda57;
+
+    }
+
+    /* install App */
+
+    .installApp h6 {
+        color: var(--text-color);
+        font-size: medium;
+    }
+
+    .installApp img {
+        cursor: pointer;
+    }
+
+    .logoApp {
+        padding: 15px 0;
+    }
+
+    .logoApp img {
+        border: solid #6dda57 1px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* blog */
+
+    #blog {
+        padding: 150px 150px 0 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 49px;
+    }
+
+
+    .blog_img {
+        width: fit-content;
+        position: relative;
+        z-index: 9;
+    }
+
+    .blog_img img {
+        height: 50vh;
+
+    }
+
+    .blog-box {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 40px;
+        padding: 15px;
+        position: relative;
+    }
+
+    .blog-description {
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        position: relative;
+    }
+
+    .blog-description p {
+        font-size: x-large;
+        color: var(--text-color);
+        text-transform: capitalize;
+
+    }
+
+    .blog-description a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        width: fit-content;
+        position: relative;
+        transition: 0.3s;
+    }
+
+    .blog-box h1 {
+        position: absolute;
+        top: -70px;
+        left: 0;
+        font-size: 96px;
+        font-weight: 700;
+        color: rgb(201 203 207);
+    }
+
+    .blog-description a::after {
+        content: '';
+        width: 50px;
+        height: 2px;
+        background-color: black;
+        position: absolute;
+        top: 10px;
+        right: -59px;
+        transition: 400ms;
+    }
+
+    .blog-description a:hover {
+        color: var(--main-color);
+    }
+
+    .blog-description a:hover::after {
+        background-color: var(--main-color);
+    }
+
+
+
+
+
+
+
+    /* media queries Smart phone */
+    @media (max-width:600px) {
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: none;
+            padding: 13px 15px;
+            box-shadow: 0px -7px 12px;
+        }
+
+        .header h1 {
+            font-family: "Kaushan Script", cursive;
+            font-weight: 400;
+            font-style: normal;
+            cursor: default;
+            font-size: larger;
+        }
+
+        nav {
+            display: flex;
+            list-style: none;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            z-index: 1000;
+            width: 192px;
+            background: var(--second-color);
+            gap: 19px;
+            padding: 16px;
+            box-shadow: 11px 9px 12px 5px;
+
+        }
+
+        #shoppingDesktop {
+            display: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-size: 19px;
+            transition: 500ms ease;
+            display: inline-block;
+            padding: 0px 199px 13px 0px;
+            border-bottom: solid 1px var(--text-color);
+        }
+
+        /* cart */
+        table {
+            width: 200%;
+        }
+
+        div#Cart {
+            width: 100%;
+            overflow: auto;
+            z-index: 998;
+        }
+
+        table thead td {
+            font-weight: 600;
+            padding: 10px 6px 10px 6px;
+            text-transform: none;
+        }
+
+
+
+
+
+
+
+        #listmobile {
+            font-size: larger;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+        }
+
+        li#Shopping {
+            list-style: none;
+        }
+
+        div#listmobile a {
+            color: black;
+        }
+
+        #close {
+            font-size: medium;
+            display: block;
+            width: fit-content;
+        }
+
+        /* ------------------------------------------------------------- */
+
+        #p1 {
+            align-items: center;
+        }
+
+        #p1 {
+            padding: 0;
+        }
+
+        #p1 {
+            height: 28vh;
+        }
+
+
+        /* -------------------------------------------------------------- */
+        #product1 {
+            padding: 0 13px;
+        }
+
+
+        /* ----------------------------------------------------------- */
+        .message_inpEmail {
+            width: 100%;
+            translate: 0;
+        }
+
+        .activemessage_inpEmail {
+            top: 240px;
+        }
+
+        #benner4 {
+            margin: 84px 0px 19px 0px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            background-color: #05162e;
+            padding: 38px 18px 38px 18px;
+            color: white;
+            gap: 24px;
+        }
+
+        .text {
+            line-height: 31px;
+        }
+
+
+        .text span {
+            color: #f9c208;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .inp-email input {
+            padding: 20px 17px;
+            width: 224px;
+            border: none;
+            outline: none;
+            border-radius: 6px;
+            font-size: medium;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .inp-email button {
+            padding: 6px 19px;
+            outline: none;
+            font-size: small;
+            cursor: pointer;
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            width: 91px;
+        }
+
+        /* ------------------------------------------------------------------- */
+        footer div {
+            line-height: 36px;
+            padding: 0 8px;
+        }
+
+        footer {
+            margin: 113px 0px 19px 0px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            padding: 11px;
+        }
+
+        /* blog */
+        #blog {
+            padding: 150px 12px 0 12px;
+            gap: 87px;
+        }
+
+        .blog-box {
+
+            flex-direction: column;
+            align-items: flex-start;
+
+        }
+
+        .blog_img img {
+            height: 40vh;
+        }
+
+        .blog-description p {
+            font-size: large;
+        }
+
+    }
+
+
+
+
+
+
+    /* media queries Tablet */
+    @media (min-width:601px) and (max-width:1023px) {
+
+        * {
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: none;
+            padding: 13px 15px;
+            box-shadow: 0px -7px 12px;
+        }
+
+        nav {
+            display: flex;
+            list-style: none;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            z-index: 1000;
+            width: 272px;
+            background: var(--second-color);
+            gap: 29px;
+            padding: 16px;
+            box-shadow: 11px 9px 12px 5px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-size: x-large;
+            transition: 500ms ease;
+            display: inline-block;
+            padding: 0px 199px 13px 0px;
+            border-bottom: solid 1px var(--text-color);
+        }
+
+        /* cart */
+        div#Cart {
+            width: 100%;
+            overflow: auto;
+            z-index: 998;
+        }
+
+        table thead td {
+            font-weight: 600;
+            padding: 10px 6px 10px 6px;
+            text-transform: none;
+        }
+
+
+
+
+
+
+
+
+
+        #shoppingDesktop {
+            display: none;
+        }
+
+        #listmobile {
+            font-size: larger;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+        }
+
+        li#Shopping {
+            list-style: none;
+        }
+
+        div#listmobile a {
+            color: black;
+        }
+
+        #close {
+            font-size: medium;
+            display: block;
+            width: fit-content;
+        }
+
+        /* ------------------------------- */
+        #p1 {
+
+            height: 41vh;
+        }
+
+        #p1 button {
+            margin: 15px 0px 0px 38px;
+            padding: 12px 26px;
+            outline: none;
+            font-size: 13px;
+            transition: 250ms ease;
+            cursor: pointer;
+            box-shadow: 0 0 2px var(--main-color);
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+        }
+
+
+
+
+
+        /* ------------------------------------------- */
+
+
+        #benner4 {
+            margin: 84px 0px 19px 0px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            background-color: #05162e;
+            padding: 37px;
+            color: white;
+            height: 34vh;
+        }
+
+        .text {
+            line-height: 47px;
+        }
+
+        .text span {
+            color: #f9c208;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .inp-email input {
+            padding: 20px 17px;
+            width: 298px;
+            border: none;
+            outline: none;
+            border-radius: 6px;
+            font-size: medium;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .inp-email button {
+            padding: 6px 19px;
+            outline: none;
+            font-size: small;
+            cursor: pointer;
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        /* ------------------------------------------------------------------- */
+        footer div {
+            line-height: 36px;
+            padding: 0 15px;
+        }
+
+
+        footer {
+            margin: 113px 0px 19px 0px;
+            display: flex;
+            gap: 22px;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        /* blog */
+        #blog {
+            padding: 150px 12px 0 12px;
+            gap: 67px;
+        }
+
+        .blog_img img {
+            height: 40vh;
+        }
+
+        .blog-description p {
+            font-size: large;
+        }
+
+    }
+
+
+
+
+    /* Desktop */
+    @media (min-width:1024px) and (max-width:1439px) {
+        .header {
+            padding: 13px 27px;
+
+        }
+
+        .header h1 {
+            font-size: x-large;
+        }
+
+        #p1 {
+            height: 41vh;
+        }
+
+        div#container-sm button {
+            padding: 12px 36px;
+            font-size: small;
+
+        }
+
+
+        #product1 {
+            padding: 0 51px;
+        }
+
+        .pro {
+            width: 262px;
+        }
+
+        div#container-sm {
+            display: flex;
+            padding: 135px 0px 0px 0px;
+            gap: 32px;
+            color: white;
+            flex-wrap: nowrap;
+        }
+
+
+
+        footer {
+            padding: 0px 15px;
+        }
+
+        /* blog */
+        #blog {
+            padding: 150px 12px 0 12px;
+            gap: 60px;
+        }
+
+        .blog_img img {
+            height: 40vh;
+        }
+    }
+
+
+
+    @media (min-width:1440px) and (max-width:1919px) {
+        #feature {
+            padding: 0 11px;
+
+        }
+
+        #feature div {
+            padding: 11px;
+        }
+
+        .pro {
+            width: 292px;
+        }
+
+        div#container-sm {
+
+            flex-wrap: nowrap;
+
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* Responsive size font on All device  */
+
+    /* S to M */
+    @media (min-width: 320px) and (max-width: 374px) {
+        #p1 h2 {
+            font-size: x-large;
+        }
+
+
+        #p1 h1 {
+            font-size: 26px;
+        }
+
+        #p1 p {
+            font-size: medium;
+        }
+
+        #p1 button {
+            font-size: 9px;
+        }
+
+        #feature p {
+            font-size: small;
+        }
+
+        #product1 h2 {
+            font-size: 32px;
+        }
+
+        #product1 h6 {
+            font-size: 14px;
+        }
+
+        .pro h5 {
+            font-size: small;
+        }
+
+        .des h4 {
+            font-size: medium;
+        }
+
+        #benner h4 {
+            font-size: 19px;
+        }
+
+        #benner h2 {
+            font-size: 15px;
+        }
+
+        #benner button {
+            font-size: smaller;
+        }
+
+        div#container-sm p {
+            font-size: 12px;
+        }
+
+        div#container-sm h4 {
+            font-size: x-large;
+        }
+
+        #benner3 div h2 {
+            font-size: xx-large;
+        }
+
+        #benner3 h3 {
+            font-size: xx-large;
+        }
+
+        .text h4 {
+            font-size: medium;
+        }
+
+        .text p {
+            font-size: 12px;
+        }
+
+        .inp-email input {
+            padding: 15px 17px;
+            width: 197px;
+        }
+
+        footer p {
+            font-size: initial;
+        }
+
+        footer h4 {
+            font-size: initial;
+        }
+
+        .installApp h6 {
+            font-size: smaller;
+        }
+
+    }
+
+
+    /* M to L */
+    @media (min-width: 374px) and (max-width: 767px) {
+        #p1 h2 {
+            font-size: 20px;
+        }
+
+        #p1 h3 {
+            font-size: larger;
+        }
+
+
+
+        #p1 p {
+            font-size: 15px;
+        }
+
+        #p1 h1 {
+            font-size: 33px;
+        }
+
+
+        #p1 button {
+            font-size: small;
+        }
+
+        #p1 button {
+            font-size: 9px;
+        }
+
+        #feature p {
+            font-size: small;
+        }
+
+        #product1 h2 {
+            font-size: 32px;
+        }
+
+        #product1 h6 {
+            font-size: 14px;
+        }
+
+        .pro h5 {
+            font-size: small;
+        }
+
+        .des h4 {
+            font-size: medium;
+        }
+
+        #benner h4 {
+            font-size: 27px;
+        }
+
+        #benner h2 {
+
+            font-size: larger;
+        }
+
+        #benner button {
+            font-size: smaller;
+        }
+
+        div#container-sm p {
+            font-size: 13px;
+        }
+
+        div#container-sm h4 {
+            font-size: x-large;
+        }
+
+        #benner3 div h2 {
+            font-size: xx-large;
+        }
+
+        #benner3 h3 {
+            font-size: xx-large;
+        }
+
+        .text h4 {
+            font-size: medium;
+        }
+
+        .text p {
+            font-size: 14px;
+        }
+
+        .inp-email input {
+            padding: 15px 17px;
+            width: 224px;
+        }
+
+        footer p {
+            font-size: initial;
+        }
+
+        footer h4 {
+            font-size: larger;
+        }
+
+        .installApp h6 {
+            font-size: smaller;
+        }
+    }
+
+
+
+    /*  taplet to desktop */
+    @media (min-width:768px) and (max-width: 1023px) {
+        .header h1 {
+            font-size: larger;
+        }
+
+        #p1 h3 {
+            font-size: x-large;
+        }
+
+        #p1 h2 {
+            font-size: 41px;
+        }
+
+        #p1 h1 {
+            font-size: 54px;
+        }
+
+        #p1 p {
+            font-size: 21px;
+        }
+
+        #p1 button {
+            font-size: medium;
+        }
+
+        #product1 h2 {
+            font-size: 42px;
+        }
+
+        #product1 h6 {
+            font-size: 20px;
+        }
+
+        #benner h2 {
+            font-size: 35px;
+        }
+
+        #benner button {
+            font-size: medium;
+        }
+
+        div#container-sm span {
+            font-size: x-large;
+        }
+
+        #benner3 div h2 {
+            font-size: x-large;
+        }
+
+        #benner3 h3 {
+            font-size: x-large;
+        }
+
+        .text h4 {
+            font-size: 32px;
+        }
+
+
+    }
+
+    /* L Desktop */
+
+    @media (min-width:1024px) and (max-width: 1439px) {
+
+        #p1 h2 {
+            font-size: 50px;
+        }
+
+        #p1 h1 {
+            font-size: 63px;
+        }
+
+        #p1 p {
+            font-size: 25px;
+        }
+
+        #benner h2 {
+            font-size: 47px;
+        }
+
+        div#container-sm p {
+            font-size: medium;
+        }
+
+        div#container-sm h4 {
+            font-size: x-large;
+        }
+
+        div#container-sm span {
+            font-size: larger;
+        }
+
+        #benner3 div h2 {
+            font-size: x-large;
+
+        }
+
+        #benner3 h3 {
+            font-size: xx-large;
+
+        }
+
+
+    }
+
+    @media (min-width:1440px) and (max-width: 1919px) {
+        div#container-sm h4 {
+            font-size: xx-large;
+        }
+
+        #benner3 div h2 {
+            font-size: xx-large;
+        }
+
+        #benner3 h3 {
+            font-size: xxx-large;
+
+        }
+    }
+
+
+
+
+
+
+    /* pagination */
+
+    #pagination {
+        padding: 5px;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    #pagination a {
+        border: solid var(--main-color) 1px;
+        color: black;
+        padding: 12px 14px;
+        text-decoration: none;
+        transition: 400ms;
+        border-radius: 5px;
+
+    }
+
+    #pagination a:hover {
+        background-color: var(--main-color);
+        color: white;
+    }
+</style>
+
+<body>
+    <div id="overlay"> </div>
+    <div id="overlay2"> </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Bondok</h1>
+            <nav id="nav">
+                <div id="close"> <i class="fa-solid fa-xmark"></i></div>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../shop/shop.html">Shop</a></li>
+                <li><a class="active" href="blog.html">Blog</a></li>
+                <li><a href="../About/About.html">About</a></li>
+                <li><a href="../contact/contact.html">Contact</a></li>
+
+            </nav>
+
+
+            <div id="listmobile">
+                <div id="bars"><i class="fa-solid fa-bars"></i></div>
+            </div>
+        </div>
+    </div>
+    <!--  End header -->
+
+
+    <!-- start landing section -->
+    <section id="p1">
+
+        <h2>#readmore</h2>
+        <p>read all case studies about our products! </p>
+
+    </section>
+
+    <section id="blog">
+        <!-- box 1 -->
+        <div class="blog-box">
+
+            <div class="blog_img">
+                <img src="img_blog/f1.jpeg" alt="">
+            </div>
+
+
+            <div class="blog-description">
+                <h2>the Cotton-jersey Zip-Up Hoodie</h2>
+                <p>Kickstarter man braid godard coloring book.Raclette waistcoat selfies yr walf chartreuse hexagon
+                    irony. godard-</p>
+                <a href="">CONTINUE READING</a>
+
+            </div>
+            <h1>13/01</h1>
+
+        </div>
+
+        <!-- box 2 -->
+        <div class="blog-box">
+
+            <div class="blog_img">
+                <img src="img_blog/f2.jpeg" alt="">
+            </div>
+
+
+            <div class="blog-description">
+                <h2>the Cotton-jersey Zip-Up Hoodie</h2>
+                <p>Kickstarter man braid godard coloring book.Raclette waistcoat selfies yr walf chartreuse hexagon
+                    irony. godard-</p>
+                <a href="">CONTINUE READING</a>
+
+            </div>
+            <h1>13/04</h1>
+
+        </div>
+
+        <!-- box 3 -->
+        <div class="blog-box">
+
+            <div class="blog_img">
+                <img src="img_blog/f3.jpg" alt="">
+            </div>
+
+
+            <div class="blog-description">
+                <h2>the Cotton-jersey Zip-Up Hoodie</h2>
+                <p>Kickstarter man braid godard coloring book.Raclette waistcoat selfies yr walf chartreuse hexagon
+                    irony. godard-</p>
+                <a href="">CONTINUE READING</a>
+
+            </div>
+            <h1>12/01</h1>
+
+        </div>
+
+        <!-- box 4 -->
+        <div class="blog-box">
+
+            <div class="blog_img">
+                <img src="img_blog/f4.jpeg" alt="">
+            </div>
+
+
+            <div class="blog-description">
+                <h2>the Cotton-jersey Zip-Up Hoodie</h2>
+                <p>Kickstarter man braid godard coloring book.Raclette waistcoat selfies yr walf chartreuse hexagon
+                    irony. godard-</p>
+                <a href="">CONTINUE READING</a>
+
+            </div>
+            <h1>16/01</h1>
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+    <section id="pagination">
+        <a href="">1</a>
+        <a href="">2</a>
+        <a href=""><i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+
+    <div id="message_erorrEmail" class="message_inpEmail">
+        <p>Invalid email address</p>
+        <i class="fa-regular fa-circle-xmark fa-fade fa-2xl" style="color: #c30404;"></i>
+        <button id="btn_ok">Ok</button>
+    </div>
+
+    <section id="benner4">
+        <div class="text">
+            <h4>Sign up For Newsletters</h4>
+            <p>Get E-mail updates our latest shop and <span>spacial offers</span></p>
+        </div>
+
+        <div class="inp-email">
+            <input id="inp_search" type="search" placeholder="Your Email address">
+            <button id="button_sign">Sign Up</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="contact">
+
+            <h4>Bondok</h4>
+            <p><strong>Contact</strong></p>
+
+            <div class="list_prag">
+
+                <p><strong>Adrees:</strong> Gharbia Governorate Tanta Elastad Street</p>
+                <p><strong>Phone:</strong> 01098844926</p>
+                <p><strong>Hours:</strong> Saturday to Thursday :10.00am to 2.pm</p>
+            </div>
+
+            <p><strong>Follow US</strong></p>
+
+            <div class="SocialMedia">
+                <li><a href=""><i class="fa-brands fa-facebook fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-instagram fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-twitter fa-xl"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-pinterest-p fa-xl"></i></a></li>
+
+            </div>
+
+        </div>
+
+        <!-- About -->
+        <div class="About">
+            <p><strong>About</strong></p>
+            <a href="#">About Us</a>
+            <a href="#">Delivery information</a>
+            <a href="#">Privasy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact us</a>
+        </div>
+        <!-- end About -->
+
+        <!-- My Account -->
+        <div class="myAccount">
+            <p><strong>My Account</strong></p>
+            <a href="#">Sign in</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <!-- end my Account -->
+
+        <!-- install App -->
+        <div class="installApp">
+            <p><strong>Install App</strong></p>
+            <h6>from App Store Or Google Play</h6>
+
+            <div class="logoApp">
+                <img src="logoApp/app.jpg" alt="">
+                <img src="logoApp/play.jpg" alt="">
+            </div>
+
+            <h6>Secured Payment Gateways</h6>
+
+            <img src="logoApp/pay.png" alt="">
+
+        </div>
+
+    </footer>
+    <script>
+        // Navbar 
+        const nav = document.getElementById('nav');
+        const overlay = document.getElementById('overlay')
+        const body = document.body
+        const shoppingDesktop = document.getElementById('shoppingDesktop')
+        const Cart = document.getElementById('Cart')
+
+        const bars = document.getElementById('bars').addEventListener('click', _ => {
+            nav.classList.add('active')
+            nav.classList.remove('hide')
+            overlay.style.cssText = ` display: block;`
+            body.style.overflow = 'hidden'
+
+        });
+
+        const close = document.getElementById('close').addEventListener('click', _ => {
+            nav.classList.add('hide')
+            overlay.style.cssText = ` display: none;`
+            body.style.overflow = 'auto'
+        });
+
+        overlay.onclick = function () {
+            nav.classList.add('hide')
+            overlay.style.cssText = ` display: none;`
+            body.style.overflow = 'auto'
+
+        }
+
+
+
+
+
+        //Regular Expration
+
+        let inp_search = document.getElementById('inp_search')
+        let button_sign = document.getElementById('button_sign')
+        let message_erorrEmail = document.getElementById('message_erorrEmail')
+        const overlay2 = document.getElementById('overlay2')
+        let btn_ok = document.getElementById('btn_ok')
+
+
+        const regex = /^([a-zA-Z0-9._%-]+@[a-zA-Z.-]+\.[a-zA-Z]{2,6})*$/gm
+
+        button_sign.addEventListener('click', function () {
+            if (regex.test(inp_search.value) === false || inp_search.value === '') {
+                message_erorrEmail.classList.add('activemessage_inpEmail')
+                overlay2.style.cssText = ` display: block;`
+                body.style.overflow = 'hidden'
+            }
+
+            else {
+                inp_search.value = ''
+            }
+        }
+
+        )
+        btn_ok.addEventListener('click', _ => {
+            message_erorrEmail.classList.remove('activemessage_inpEmail')
+            overlay2.style.cssText = ` display: none;`
+            body.style.overflow = 'auto'
+
+        })
+
+
+
+    </script>
+    <script src="../js/all.js"></script>
+
+    <body>
